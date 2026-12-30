@@ -17,7 +17,7 @@
   --lift: 2px 4px 5px #3a170552;
   --high: 5px 9px 16px #3a170552;
   --grain: url('/scenes/grain.webp');
-  --font: 'Hind', 'Hind Siliguri', 'Nirmala UI', system-ui, sans-serif;
+  --font: 'Hind', 'Hind Siliguri', 'Plain', 'Nirmala UI', system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -31,7 +31,7 @@ html {
 }
 :lang(as),
 :lang(bn) {
-  --font: 'Hind Siliguri', 'Hind', 'Nirmala UI', system-ui, sans-serif;
+  --font: 'Hind Siliguri', 'Hind', 'Plain', 'Nirmala UI', system-ui, sans-serif;
   font-family: var(--font);
 }
 body {

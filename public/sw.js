@@ -1,7 +1,7 @@
 // Keeps the app working without internet, and shows messages that wake this device.
 const CACHE = 'kithlight-1';
 const isOurs = (url) => url.origin === self.location.origin;
-const stays = (path) => /^\/(voice|sound|things|people|scenes|_next\/static)\//.test(path) || path === '/ear.js';
+const stays = (path) => /^\/(voice|sound|things|people|scenes|fonts|_next\/static)\//.test(path) || path === '/ear.js';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {

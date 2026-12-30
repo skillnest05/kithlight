@@ -1,5 +1,6 @@
 import { LANGUAGES, type Language } from '../core/languages.ts';
 import { SOUNDS, THINGS } from '../core/play/things.ts';
+import { fontFiles } from '../text/fonts.ts';
 import { RECORDINGS } from '../text/index.ts';
 
 const PEOPLE = ['rohan', 'mitali', 'biren', 'anu', 'kamal', 'fatima'];
@@ -14,6 +15,7 @@ export const offlineFiles = (language: Language): string[] => [
   ...['morning', 'day', 'evening', 'night'].map((part) => `/scenes/land-${part}.webp`),
   '/scenes/evening.webp',
   '/scenes/grain.webp',
+  ...fontFiles(language),
   '/ear.js',
 ];
 
@@ -26,12 +28,12 @@ export const keepOffline = async (language: Language): Promise<void> => {
       'script[src], link[rel=stylesheet]',
     ),
   ].map((tag) => ('src' in tag ? tag.src : tag.href));
-  const fonts = performance
+  const parts = performance
     .getEntriesByType('resource')
     .map((entry) => entry.name)
     .filter((name) => name.startsWith(location.origin) && name.includes('/_next/static/'));
   active?.postMessage({
-    keep: ['/app', ...new Set([...page, ...fonts]), ...offlineFiles(language)],
+    keep: ['/app', ...new Set([...page, ...parts]), ...offlineFiles(language)],
     // Voices of languages that are not used any more make room.
     drop: LANGUAGES.filter((other) => other !== language).map((other) => `/voice/${other}/`),
   });

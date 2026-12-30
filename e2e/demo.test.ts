@@ -168,6 +168,13 @@ for (const language of ['hi', 'as', 'bn', 'ne'])
     await expect(page.locator('.demo')).toHaveAttribute('lang', language);
     // Nothing of the screen stays in English.
     expect(await page.locator('.person').innerText()).not.toMatch(/[A-Za-z]{3,}/);
+    // Our own letters are used, also on a device that has none for this language.
+    await page.evaluate(() => document.fonts.ready);
+    const own = /^(hi|ne)$/.test(language) ? 'Hind' : 'Hind Siliguri';
+    const loaded = await page.evaluate(() =>
+      [...document.fonts].filter((one) => one.status === 'loaded').map((one) => one.family),
+    );
+    expect(loaded.join()).toContain(own);
     await page.setViewportSize({ width: 320, height: 640 });
     expect(
       await page.evaluate(

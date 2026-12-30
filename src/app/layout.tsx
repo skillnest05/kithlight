@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SITE } from '../components/site/meta.ts';
+import { preloadFonts } from '../components/site/fonts.ts';
 import './fonts.css';
 import './globals.css';
 import './family.css';
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#fdeccb' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  preloadFonts('en');
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>{children}</body>

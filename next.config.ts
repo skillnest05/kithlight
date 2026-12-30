@@ -41,7 +41,7 @@ const config: NextConfig = {
         },
       ],
     },
-    ...['voice', 'sound', 'things', 'people', 'scenes'].map((folder) => ({
+    ...['voice', 'sound', 'things', 'people', 'scenes', 'fonts'].map((folder) => ({
       source: `/${folder}/:path*`,
       headers: kept,
     })),

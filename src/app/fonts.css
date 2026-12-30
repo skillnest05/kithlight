@@ -1,13 +1,13 @@
 /*
  * The letters come from our own server. A space must not belong to the Indian files,
- * or every English page would load them too. "optional" keeps a page from jumping when they come late:
- * the letters of the device are used until the next visit.
+ * or every English page would load them too. They always replace the letters of the device,
+ * because not every device can write all five languages.
  */
 @font-face {
   font-family: 'Hind';
   font-display: swap;
   font-weight: 400;
-  src: url('../../node_modules/@fontsource/hind/files/hind-latin-400-normal.woff2') format('woff2');
+  src: url('/fonts/hind-latin-400.woff2') format('woff2');
   unicode-range:
     U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+200B, U+2013-2014,
     U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
@@ -16,7 +16,7 @@
   font-family: 'Hind';
   font-display: swap;
   font-weight: 500;
-  src: url('../../node_modules/@fontsource/hind/files/hind-latin-500-normal.woff2') format('woff2');
+  src: url('/fonts/hind-latin-500.woff2') format('woff2');
   unicode-range:
     U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+200B, U+2013-2014,
     U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
@@ -25,7 +25,7 @@
   font-family: 'Hind';
   font-display: swap;
   font-weight: 600;
-  src: url('../../node_modules/@fontsource/hind/files/hind-latin-600-normal.woff2') format('woff2');
+  src: url('/fonts/hind-latin-600.woff2') format('woff2');
   unicode-range:
     U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+200B, U+2013-2014,
     U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
@@ -34,37 +34,34 @@
   font-family: 'Hind';
   font-display: swap;
   font-weight: 700;
-  src: url('../../node_modules/@fontsource/hind/files/hind-latin-700-normal.woff2') format('woff2');
+  src: url('/fonts/hind-latin-700.woff2') format('woff2');
   unicode-range:
     U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+200B, U+2013-2014,
     U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
 }
 @font-face {
   font-family: 'Hind';
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
-  src: url('../../node_modules/@fontsource/hind/files/hind-devanagari-400-normal.woff2')
-    format('woff2');
+  src: url('/fonts/hind-devanagari-400.woff2') format('woff2');
   unicode-range:
     U+901-903, U+905-90D, U+90F-911, U+913-928, U+92A-933, U+935-939, U+93C-945, U+947-949,
     U+94B-94D, U+950, U+958-95E, U+960-970, U+972, U+200B-200D, U+20A8, U+20B9, U+25CC;
 }
 @font-face {
   font-family: 'Hind';
-  font-display: optional;
+  font-display: swap;
   font-weight: 600;
-  src: url('../../node_modules/@fontsource/hind/files/hind-devanagari-600-normal.woff2')
-    format('woff2');
+  src: url('/fonts/hind-devanagari-600.woff2') format('woff2');
   unicode-range:
     U+901-903, U+905-90D, U+90F-911, U+913-928, U+92A-933, U+935-939, U+93C-945, U+947-949,
     U+94B-94D, U+950, U+958-95E, U+960-970, U+972, U+200B-200D, U+20A8, U+20B9, U+25CC;
 }
 @font-face {
   font-family: 'Hind Siliguri';
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
-  src: url('../../node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2')
-    format('woff2');
+  src: url('/fonts/hind-siliguri-bengali-400.woff2') format('woff2');
   unicode-range:
     U+964-965, U+980-983, U+985-98C, U+98F-990, U+993-9A8, U+9AA-9B0, U+9B2, U+9B6-9B9, U+9BC-9C4,
     U+9C7-9C8, U+9CB-9CE, U+9D7, U+9DC-9DD, U+9DF-9E3, U+9E6-9F1, U+9F3-9FB, U+200C-200D, U+20B9,
@@ -72,10 +69,9 @@
 }
 @font-face {
   font-family: 'Hind Siliguri';
-  font-display: optional;
+  font-display: swap;
   font-weight: 600;
-  src: url('../../node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2')
-    format('woff2');
+  src: url('/fonts/hind-siliguri-bengali-600.woff2') format('woff2');
   unicode-range:
     U+964-965, U+980-983, U+985-98C, U+98F-990, U+993-9A8, U+9AA-9B0, U+9B2, U+9B6-9B9, U+9BC-9C4,
     U+9C7-9C8, U+9CB-9CE, U+9D7, U+9DC-9DD, U+9DF-9E3, U+9E6-9F1, U+9F3-9FB, U+200C-200D, U+20B9,
@@ -85,8 +81,7 @@
   font-family: 'Hind Siliguri';
   font-display: swap;
   font-weight: 400;
-  src: url('../../node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-400-normal.woff2')
-    format('woff2');
+  src: url('/fonts/hind-siliguri-latin-400.woff2') format('woff2');
   unicode-range:
     U+20-7E, U+A1-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E,
     U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
@@ -95,9 +90,27 @@
   font-family: 'Hind Siliguri';
   font-display: swap;
   font-weight: 600;
-  src: url('../../node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-600-normal.woff2')
-    format('woff2');
+  src: url('/fonts/hind-siliguri-latin-600.woff2') format('woff2');
   unicode-range:
     U+20-7E, U+A1-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E,
     U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+/* Letters of the device, as wide as ours, so that a page does not jump when ours arrive. */
+@font-face {
+  font-family: 'Plain';
+  font-weight: 400;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 97%;
+}
+@font-face {
+  font-family: 'Plain';
+  font-weight: 600;
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Bold');
+  size-adjust: 93.2%;
+}
+@font-face {
+  font-family: 'Plain';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Bold');
+  size-adjust: 95%;
 }

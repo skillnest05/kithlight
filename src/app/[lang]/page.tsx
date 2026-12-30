@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Home } from '../../components/site/home.tsx';
+import { preloadFonts } from '../../components/site/fonts.ts';
 import { pageMeta } from '../../components/site/meta.ts';
 import { isLanguage, LANGUAGES } from '../../core/languages.ts';
 import { pathOf, siteWords } from '../../text/site.ts';
@@ -18,5 +19,6 @@ export const generateMetadata = async ({ params }: Props) => {
 export default async function Page({ params }: Props) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
+  preloadFonts(lang);
   return <Home language={lang} />;
 }

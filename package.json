@@ -27,8 +27,6 @@
     "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
-    "@fontsource/hind": "^6.0.0",
-    "@fontsource/hind-siliguri": "^6.0.0",
     "mongodb": "^7.10.1",
     "next": "^16.5.3",
     "react": "^19.3.1",
