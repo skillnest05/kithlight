@@ -178,3 +178,23 @@ for (const language of ['hi', 'as', 'bn', 'ne'])
       ),
     ).toBe(true);
   });
+
+for (const [hour, part] of [
+  [3, 'night'],
+  [8, 'morning'],
+  [13, 'day'],
+  [18, 'evening'],
+  [22, 'night'],
+] as const)
+  test(`at ${hour} o'clock the demo loads one landscape, the one of the ${part}`, async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date(2027, 0, 5, hour, 10));
+    const lands = new Set<string>();
+    page.on('request', (request) => {
+      if (request.url().includes('/scenes/land-')) lands.add(request.url().split('/land-')[1]!);
+    });
+    await page.goto('/demo?show=person&lang=en');
+    await expect(page.locator('.begin')).toBeVisible();
+    expect([...lands]).toEqual([`${part}.webp`]);
+  });

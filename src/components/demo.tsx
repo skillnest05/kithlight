@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import type { Circle } from '../client/circle.ts';
 import { openDemo } from '../client/demo.ts';
@@ -14,11 +15,13 @@ import {
 import type { Slot } from '../core/reminders.ts';
 import { words } from '../text/index.ts';
 import { siteWords } from '../text/site.ts';
-import { FamilyApp } from './family/app.tsx';
 import { Icon, Lamp } from './icons.tsx';
 import { PersonApp } from './person/app.tsx';
 import { CircleProvider } from './use-circle.tsx';
-import { People } from './worker.tsx';
+
+// Most visitors begin with the screen of the person, so the two others are loaded when they are opened.
+const FamilyApp = dynamic(() => import('./family/app.tsx').then((all) => all.FamilyApp));
+const People = dynamic(() => import('./worker.tsx').then((all) => all.People));
 
 const SHOWS = ['person', 'family', 'worker'] as const;
 type Show = (typeof SHOWS)[number];

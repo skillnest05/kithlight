@@ -53,8 +53,14 @@ const spread = (curve: Curve, variance: number): Curve => {
   const steps = Math.ceil(variance / 0.004);
   const part = variance / steps / 0.02;
   let now = [...curve];
-  for (let s = 0; s < steps; s++)
-    now = now.map((v, i) => v + part * ((now[i - 1] ?? v) + (now[i + 1] ?? v) - 2 * v));
+  for (let s = 0; s < steps; s++) {
+    const next = new Array<number>(now.length);
+    for (let i = 0; i < now.length; i++) {
+      const v = now[i]!;
+      next[i] = v + part * ((now[i - 1] ?? v) + (now[i + 1] ?? v) - 2 * v);
+    }
+    now = next;
+  }
   return now;
 };
 

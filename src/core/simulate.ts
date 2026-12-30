@@ -52,9 +52,11 @@ export const playVisit = (
   let abilities = plan.abilities ?? learnAll(plan.help, plan.history);
   const last = plan.history.at(-1)?.end ?? plan.start;
   const rounds: Round[] = [];
+  // Only the game with faces needs what is known about each face.
+  const played = plan.skill === 'faces' ? plan.history : [];
   const known = memories(
     plan.people,
-    plan.history.flatMap((session) => session.rounds),
+    played.flatMap((session) => session.rounds),
   );
   let now = plan.start;
   let ended: Session['ended'] = 'finished';
