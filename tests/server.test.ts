@@ -184,7 +184,10 @@ describe.each(stores)('server with %s', (_, open) => {
       seen.push(path, String(init.body), await answer.clone().text());
       return answer;
     });
-    expect(seen.join()).not.toMatch(/Aita|slept|Mitali|secret|note/);
+    // Locked boxes are random letters without spaces or quotes, and can form a short word by chance.
+    const words = /Aita slept badly|Mitali\\*"|secret\\*"|note\\*"/;
+    expect(JSON.stringify({ from: 'Mitali' })).toMatch(words);
+    expect(seen.join()).not.toMatch(words);
     expect((await store.circle(keys.id))!.pass).toBe(await hash(keys.pass));
   });
 

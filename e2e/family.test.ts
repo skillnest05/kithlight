@@ -105,7 +105,9 @@ test('a family, a tablet and a health worker share one life, and the rest stays 
   await expect(desk.getByText('Grandmother Mala')).toHaveCount(0);
 
   const all = sent.join(' ');
-  for (const secret of ['Mala', 'Ravi', 'Friday', key]) expect(all).not.toContain(secret);
+  // Whole phrases, because random letters can form a short word by chance.
+  for (const secret of ['Grandmother Mala', 'See you on Friday', 'Ravi"', 'Ravi\\"', key])
+    expect(all).not.toContain(secret);
 
   // Deleting everything really does.
   await page.getByRole('button', { name: 'Delete everything, everywhere' }).click();
