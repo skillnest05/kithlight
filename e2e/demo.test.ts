@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { isClean } from './clean.ts';
+import { section } from './menu.ts';
 
 const open = async (page: Page, language = 'en') => {
   await page.goto(`/demo?show=person&lang=${language}`);
@@ -9,11 +10,6 @@ const open = async (page: Page, language = 'en') => {
 const play = async (page: Page, name: string) => {
   await page.getByRole('button', { name: /^Play/ }).click();
   await page.locator('.p-list .p-card', { hasText: name }).click();
-};
-const section = async (page: Page, name: string) => {
-  const lines = page.getByRole('button', { name: 'Open the menu' });
-  if (await lines.isVisible()) await lines.click();
-  await page.locator('.tabs').getByRole('button', { name, exact: true }).click();
 };
 
 for (const name of ['Who is this?', 'What comes next', 'Which one is it?'])

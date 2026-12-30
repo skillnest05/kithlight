@@ -1,11 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { isClean } from './clean.ts';
+import { openMenu, section } from './menu.ts';
 
-const section = async (page: Page, name: string) => {
-  const lines = page.getByRole('button', { name: 'Open the menu' });
-  if (await lines.isVisible()) await lines.click();
-  await page.locator('.tabs').getByRole('button', { name, exact: true }).click();
-};
 const begin = async (page: Page, name: string) => {
   await page.goto('/start?lang=en');
   await page.getByLabel('What do you call the person?').fill(name);
@@ -147,8 +143,7 @@ test('it opens, plays and saves without internet', async ({ page, context }) => 
   await page.reload();
   await section(page, 'Reminders');
   await expect(page.getByText('Medicine: Morning tablet')).toBeVisible();
-  const lines = page.getByRole('button', { name: 'Open the menu' });
-  if (await lines.isVisible()) await lines.click();
+  await openMenu(page);
   await page.getByRole('button', { name: "Open Nana's screen" }).click();
   await page.locator('.begin').click();
   await page.getByRole('button', { name: /^Play/ }).click();
@@ -173,8 +168,7 @@ test('a reminder comes by itself at its time', async ({ page }) => {
   await page.getByRole('button', { name: 'New reminder' }).click();
   await page.locator('input[type=time]').fill('10:00');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  const lines = page.getByRole('button', { name: 'Open the menu' });
-  if (await lines.isVisible()) await lines.click();
+  await openMenu(page);
   await page.getByRole('button', { name: "Open Dada's screen" }).click();
   await expect(page.locator('.begin')).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
