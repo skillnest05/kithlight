@@ -1,0 +1,59 @@
+{
+  "name": "kithlight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Calm memory games and daily help for people living with dementia, in the voice of their own family.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "e2e": "playwright test",
+    "pictures": "node scripts/make-pictures.mjs",
+    "sounds": "node scripts/make-sounds.mjs",
+    "measure:play": "node --experimental-strip-types --no-warnings scripts/measure-play.ts",
+    "measure:listen": "node --experimental-strip-types --no-warnings scripts/measure-listen.ts",
+    "push-keys": "node scripts/make-push-keys.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@fontsource/hind": "^6.0.0",
+    "@fontsource/hind-siliguri": "^6.0.0",
+    "mongodb": "^7.10.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.9",
+    "fast-check": "^5.0.1",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}
