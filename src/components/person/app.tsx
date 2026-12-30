@@ -8,6 +8,7 @@ import type { FamilyState } from '../../core/state.ts';
 import { Icon, Lamp } from '../icons.tsx';
 import { Picture, useCircle, useNow } from '../use-circle.tsx';
 import { Ears, useWord } from './ears.tsx';
+import { Land } from './land.tsx';
 import { DayClock, Help, Messages, MyDay, ReminderScreen } from './screens.tsx';
 import { COVERS } from './covers.ts';
 import { canPlay, Visit } from './visit.tsx';
@@ -96,7 +97,7 @@ const Home = ({
   ];
   return (
     <div className={`p-home ${part === 'night' ? 'at-night' : ''}`}>
-      <img src={`/scenes/land-${part}.webp`} alt="" className="land" />
+      <Land part={part} />
       <div className="p-top">
         <div className="hello">
           <h1>
@@ -260,7 +261,7 @@ const Screens = ({
   if (!awake && !due)
     return (
       <button className="plain p-focus begin" onClick={begin}>
-        <img src={`/scenes/land-${partOfDay(now)}.webp`} alt="" className="land" />
+        <Land part={partOfDay(now)} />
         <Lamp />
         <span className="button big">{p('wake')}</span>
       </button>

@@ -44,3 +44,11 @@ For each activity there is a curve over possible abilities (a Rasch model with l
 ## Reminders
 
 While the page is open, the device itself calls. For a closed page the server knows only times. `/api/tick` sends a message without content to the devices of the person, tells the family that an important reminder was not confirmed, and tells the family when nobody has opened Kithlight for two days. Only the known push services can be called.
+
+## Movement
+
+The first page is one day: the sun rises, sets while the page is scrolled, and at the end the lamp burns at night. `art/scenes.mjs` cuts the scene into separate sheets of paper, `src/components/site/stage.tsx` puts them on a stage of 1600 by 900 units, and `src/app/living.css` moves them.
+
+- Only `transform`, `translate`, `rotate`, `scale` and `opacity` are animated, all in CSS. A test checks this.
+- One button stops everything and is remembered. Scenes outside the screen rest. With "less movement" set on the device nothing moves, and the scene is complete without it.
+- On the screens of the person only the sky moves, slowly and for some minutes, and new things slide into place once. During the games the scenery is not shown at all.

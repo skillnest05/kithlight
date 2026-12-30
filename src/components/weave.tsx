@@ -16,8 +16,8 @@ const inks: Record<Shape['colour'], string> = {
   blue: '#24557c',
 };
 
-const draw = (motif: Shape['motif']): string =>
-  halves[motif]
+export const motif = (name: Shape['motif']): string =>
+  halves[name]
     .map((half, y) =>
       [...(half + [...half.slice(0, -1)].reverse().join(''))]
         .map((sign, x) => (sign === '#' ? `M${x} ${y}h.9v.9h-.9z` : ''))
@@ -25,13 +25,13 @@ const draw = (motif: Shape['motif']): string =>
     )
     .join('');
 
-export const Weave = ({ motif, colour, label }: Shape & { label?: string }) => (
+export const Weave = ({ motif: kind, colour, label }: Shape & { label?: string }) => (
   <svg
     className="weave"
     viewBox="-.05 -.05 9 9"
     {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
   >
-    <path d={draw(motif)} fill={inks[colour]} />
+    <path d={motif(kind)} fill={inks[colour]} />
   </svg>
 );
 export const ink = (colour: Shape['colour']) => inks[colour];

@@ -1,13 +1,16 @@
+import type { CSSProperties } from 'react';
 import { ACTIVITIES, type Activity } from '../../core/events.ts';
 import { LANGUAGES, languageNames, type Language } from '../../core/languages.ts';
 import { words } from '../../text/index.ts';
 import { siteWords, type SiteKey } from '../../text/site.ts';
 import { Icon } from '../icons.tsx';
 import { COVERS } from '../person/covers.ts';
-import { Weave } from '../weave.tsx';
+import { motif } from '../weave.tsx';
 import { Frame } from './frame.tsx';
 import { Ridge } from './ridge.tsx';
 import { Sample } from './sample.tsx';
+import { Morning, Night } from './stage.tsx';
+import { StillButton } from './still-button.tsx';
 
 const LINES: Record<Activity, SiteKey> = {
   faces: 'gFaces',
@@ -20,11 +23,25 @@ const LINES: Record<Activity, SiteKey> = {
 };
 const file = (cover: string) =>
   `/${cover.replace('face:', 'people/').replace('thing:', 'things/')}.webp`;
+/** The four times of the day clock, one after the other. */
+const HOURS = [
+  { part: 'morning', time: '7:30', kind: 'medicine', picture: 'medicine' },
+  { part: 'day', time: '12:30', kind: 'meal', picture: 'rice' },
+  { part: 'evening', time: '5:30', kind: 'water', picture: 'water' },
+  { part: 'night', time: '8:30', kind: 'medicine', picture: 'medicine' },
+] as const;
+/** Woven cloth that is slowly pulled along. */
 const Border = () => (
-  <div className="border" aria-hidden="true">
-    {Array.from({ length: 24 }, (_, i) => (
-      <Weave key={i} motif={i % 2 ? 'diamond' : 'flower'} colour="gold" />
-    ))}
+  <div className="border" aria-hidden="true" data-scene>
+    <svg className="cloth" height="42">
+      <defs>
+        <pattern id="cloth" width="112" height="42" patternUnits="userSpaceOnUse">
+          <path d={motif('flower')} transform="translate(7 0) scale(4.66)" />
+          <path d={motif('diamond')} transform="translate(63 0) scale(4.66)" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="42" fill="url(#cloth)" />
+    </svg>
   </div>
 );
 
@@ -35,24 +52,7 @@ export const Home = ({ language }: { language: Language }) => {
   return (
     <Frame language={language} over>
       <section className="hero">
-        <picture className="hero-back">
-          <source
-            media="(max-width: 760px)"
-            srcSet="/scenes/hero-tall.webp"
-            width="900"
-            height="900"
-          />
-          <img src="/scenes/hero-back.webp" alt="" width="1600" height="900" fetchPriority="high" />
-        </picture>
-        <picture className="hero-front">
-          <source
-            media="(max-width: 760px)"
-            srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
-            width="1"
-            height="1"
-          />
-          <img src="/scenes/hero-front.webp" alt="" width="1600" height="900" />
-        </picture>
+        <Morning />
         <div className="hero-text">
           <h1>{s('title')}</h1>
           <p>{s('lead')}</p>
@@ -83,6 +83,7 @@ export const Home = ({ language }: { language: Language }) => {
             <Icon name="speaker" /> {say('demo.rohan')}
           </small>
         </div>
+        <StillButton stop={s('still')} start={s('move')} />
       </section>
 
       <section className="games">
@@ -128,17 +129,35 @@ export const Home = ({ language }: { language: Language }) => {
 
       <section className="day">
         <div className="wide split">
-          <div className="day-shot" aria-hidden="true">
-            <img src="/scenes/land-evening.webp" alt="" width="1296" height="810" loading="lazy" />
-            <b>5:30</b>
-            <span>{p('eveningtime')}</span>
-            <div className="sheet">
-              <img src="/things/water.webp" alt="" width="400" height="400" loading="lazy" />
-              <strong>{p('water')}</strong>
-              <i>
-                <Icon name="check" /> {p('done')}
-              </i>
-            </div>
+          <div className="day-shot" aria-hidden="true" data-scene>
+            {HOURS.map(({ part, time, kind, picture }, i) => (
+              <div key={part} className={`hour ${part}`} style={{ '--i': i } as CSSProperties}>
+                <img
+                  src={`/scenes/land-${part}.webp`}
+                  alt=""
+                  width="1296"
+                  height="810"
+                  loading="lazy"
+                />
+                <div className="hour-text">
+                  <b>{time}</b>
+                  <span>{p(`${part}time`)}</span>
+                  <div className="sheet">
+                    <img
+                      src={`/things/${picture}.webp`}
+                      alt=""
+                      width="400"
+                      height="400"
+                      loading="lazy"
+                    />
+                    <strong>{p(kind)}</strong>
+                    <i>
+                      <Icon name="check" /> {p('done')}
+                    </i>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
           <div>
             <h2>{s('dayTitle')}</h2>
@@ -196,6 +215,7 @@ export const Home = ({ language }: { language: Language }) => {
             {s('begin')}
           </a>
         </p>
+        <Night />
       </section>
     </Frame>
   );

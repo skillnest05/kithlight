@@ -33,11 +33,12 @@ try {
       jobs.push([card(picture), 400, 400, `public/${kind}/${id}.webp`, { quality: 66 }]);
   }
   if (wants('scenes')) {
-    mkdirSync('public/scenes', { recursive: true });
     const { scenes } = await import('../art/scenes.mjs');
-    for (const { id, w, h, svg, ...how } of scenes)
+    rmSync('public/scenes', { recursive: true, force: true });
+    mkdirSync('public/scenes', { recursive: true });
+    for (const { id, x = 0, y = 0, w, h, svg, ...how } of scenes)
       jobs.push([
-        `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${defs()}${svg}</svg>`,
+        `<svg width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${defs()}${svg}</svg>`,
         w,
         h,
         `public/scenes/${id}.webp`,

@@ -13,6 +13,7 @@ const paths = {
   menu: 'M4 7h16M4 12h16M4 17h16',
   bell: 'M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4',
   play: 'M7 4.5v15l12-7.5z',
+  pause: 'M8.5 5v14M15.5 5v14',
   print: 'M7 9V4h10v5M7 18H4v-8h16v8h-3M7 14.5h10V21H7z',
   key: 'M8 16a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12.5 11.5H21M18 11.5V15',
   alert: 'M12 4L2.5 20h19zM12 10v4.5M12 17.2v.3',

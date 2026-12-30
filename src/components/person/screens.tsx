@@ -9,6 +9,7 @@ import { Icon } from '../icons.tsx';
 import { PlayButton, Recorder } from '../recorder.tsx';
 import { Picture, useCircle, useNow } from '../use-circle.tsx';
 import { useWord } from './ears.tsx';
+import { Land } from './land.tsx';
 
 export const REMINDER_PICTURES: Record<ReminderKind, string> = {
   medicine: 'thing:medicine',
@@ -316,13 +317,15 @@ export const DayClock = ({ onWake }: { onWake: () => void }) => {
   return (
     <div className={`over ${part === 'night' ? 'at-night' : ''}`}>
       <button className="day-clock" onClick={onWake}>
-        <img src={`/scenes/land-${part}.webp`} alt="" className="land" />
+        <Land part={part} round={new Date(now).getHours()} />
         <span className="part">{dates.weekday(now)}</span>
         <time className="time" dateTime={timeOf(now)}>
           {dates.time(now).replace(/\s?[^\d:]+$/, '')}
         </time>
-        <span className="part">{p(`${part === 'day' ? 'day' : part}time`)}</span>
-        <span className="date">{dates.long(now)}</span>
+        <span className="when sheet">
+          <span className="part">{p(`${part}time`)}</span>
+          <span className="date">{dates.long(now)}</span>
+        </span>
         {next && (
           <span className="coming sheet">
             {p('nextup', { what: nameOf(next), time: dates.time(next.at) })}

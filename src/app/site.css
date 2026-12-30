@@ -54,26 +54,13 @@
 
 .hero {
   position: relative;
-  min-height: min(860px, 100svh);
+  /* High enough that the words stand in the sky and not on the dark hills. */
+  min-height: clamp(720px, 100svh, max(860px, 50vw));
   margin-top: -72px;
   overflow: hidden;
   isolation: isolate;
   background: #ffdf9e var(--grain);
   background-blend-mode: multiply;
-}
-.hero picture,
-.hero picture img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hero picture {
-  z-index: -1;
-}
-.hero picture img {
-  object-fit: cover;
-  object-position: 50% 100%;
 }
 .hero-text {
   padding: 112px clamp(16px, 4vw, 56px) 40px;
@@ -150,6 +137,13 @@
     max-width: max(300px, 31vw);
   }
 }
+/* On upright tablets the buttons stand below each other, beside the child. */
+@media (min-width: 761px) and (max-width: 1040px) {
+  .hero-text .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 @media (max-width: 1099px) {
   .phone {
     display: none;
@@ -159,15 +153,6 @@
   .hero {
     min-height: 0;
     padding-bottom: 88vw;
-  }
-  .hero picture img {
-    top: auto;
-    bottom: 0;
-    height: auto;
-    aspect-ratio: 1;
-  }
-  .hero-front {
-    display: none;
   }
   .hero-text {
     padding: 88px 16px 0;
@@ -181,22 +166,6 @@
     padding: 0.5em 1em;
   }
 }
-/* The nearer sheet moves a little faster than the hills behind it. */
-@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .hero-back {
-      animation: drift linear both;
-      animation-timeline: scroll();
-      animation-range: 0 800px;
-    }
-    @keyframes drift {
-      to {
-        transform: translateY(70px);
-      }
-    }
-  }
-}
-
 .site section:not(.hero) {
   padding-block: clamp(48px, 7vw, 92px);
 }
@@ -286,9 +255,6 @@
   text-align: left;
 }
 .border {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
   margin-top: clamp(40px, 6vw, 72px);
   padding: 12px 0;
   overflow: hidden;
@@ -298,33 +264,15 @@
     0 -3px 5px #0004,
     0 4px 6px #0005;
 }
-.border .weave {
-  flex: none;
-  width: 42px;
-}
-.border path {
-  fill: #fbdc95;
-}
 .day-shot {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
   overflow: hidden;
-  padding: 26px 20px 20px;
   border: 14px solid #1e1512;
   border-radius: 26px;
   box-shadow: 8px 14px 24px #3a170570;
   isolation: isolate;
   text-align: center;
-}
-.day-shot > img {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .day-shot b {
   font-size: clamp(4rem, 9vw, 7rem);

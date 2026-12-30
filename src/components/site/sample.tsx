@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { playFiles } from '../../client/player.ts';
 import { Icon } from '../icons.tsx';
 
@@ -26,6 +26,13 @@ export const Sample = ({
   return (
     <button className={className} lang={lang} aria-pressed={on} onClick={touch}>
       <Icon name={on ? 'stop' : 'speaker'} /> {children}
+      {on && (
+        <span className="waves" aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => (
+            <i key={i} style={{ '--i': i } as CSSProperties} />
+          ))}
+        </span>
+      )}
     </button>
   );
 };

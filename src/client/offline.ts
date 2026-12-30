@@ -12,7 +12,11 @@ export const offlineFiles = (language: Language): string[] => [
   ...[...SOUNDS, 'chime', 'gentle'].map((name) => `/sound/${name}.mp3`),
   ...THINGS.map((name) => `/things/${name}.webp`),
   ...PEOPLE.map((name) => `/people/${name}.webp`),
-  ...['morning', 'day', 'evening', 'night'].map((part) => `/scenes/land-${part}.webp`),
+  ...['morning', 'day', 'evening', 'night'].flatMap((part) => [
+    `/scenes/land-${part}.webp`,
+    `/scenes/cloud-${part}.webp`,
+  ]),
+  '/scenes/star.webp',
   '/scenes/evening.webp',
   '/scenes/grain.webp',
   ...fontFiles(language),

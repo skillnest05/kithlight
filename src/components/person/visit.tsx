@@ -73,7 +73,10 @@ export const Visit = ({
     return (
       <div className="p-page">
         <div className="p-focus">
-          <img src="/scenes/evening.webp" alt="" className="ending" width={1200} height={700} />
+          <div className="ending">
+            <img src="/scenes/evening.webp" alt="" width={1200} height={700} />
+            <span className="ending-glow" />
+          </div>
           <h1>{circle.text(ended === 'tired' ? 'rest' : 'finish')}</h1>
           <div className="row center">
             <button className="button big green" onClick={onHome}>
